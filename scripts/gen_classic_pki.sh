@@ -1,4 +1,3 @@
-cat << 'EOF' > scripts/gen_classic_pki.sh
 #!/bin/bash
 # Exit immediately if any command exits with a non-zero status
 set -e
@@ -43,7 +42,3 @@ pki --pub --in "$OUT_DIR/client-key.pem" --type ecdsa | \
     --flag clientAuth --outform pem > "$OUT_DIR/client-cert.pem"
 
 echo "Classic PKI successfully generated in $OUT_DIR"
-EOF
-
-chmod +x scripts/gen_classic_pki.sh
-./scripts/gen_classic_pki.sh
