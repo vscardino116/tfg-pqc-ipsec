@@ -1,0 +1,5 @@
+# Ignorar claves privadas y certificados generados dinámicamente
+*.key
+*.pem
+*.der
+certs/
