@@ -6,3 +6,6 @@ certs/
 
 # Python bytecode
 __pycache__/
+
+# charon logs, regenerated on every run
+results/logs/
