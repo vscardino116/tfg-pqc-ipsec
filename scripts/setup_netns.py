@@ -8,6 +8,10 @@ from pathlib import Path
 
 NAMESPACES = {"server": "10.0.0.1", "client": "10.0.0.2"}
 
+# Address of each side inside the tunnel. It must differ from the IKE address:
+# kernel-libipsec refuses a CHILD_SA whose traffic selector is the peer itself.
+INNER_IPS = {"server": "10.1.0.1", "client": "10.2.0.1"}
+
 STRONGSWAN_CONF = """\
 charon {{
     pid_file = /var/run/{ns}/charon.pid
@@ -18,6 +22,7 @@ charon {{
             socket = unix:///tmp/{ns}.vici
         }}
     }}
+    include strongswan.d/testbed/*.conf
 }}
 swanctl {{
     socket = unix:///tmp/{ns}.vici
@@ -44,7 +49,7 @@ def remove(path):
 
 
 def clean_up():
-    sh_optional("pkill -9 -f charon")
+    sh_optional("pkill -9 -x charon")
     for ns in NAMESPACES:
         sh_optional(f"ip netns del {ns}")
     for path in Path("/var/run").glob("charon.*"):
@@ -62,6 +67,7 @@ def create_network():
         sh(f"ip netns exec {ns} ip link set lo up")
         sh(f"ip netns exec {ns} ip link set veth-{ns} up")
         sh(f"ip netns exec {ns} ip addr add {ip}/24 dev veth-{ns}")
+        sh(f"ip netns exec {ns} ip addr add {INNER_IPS[ns]}/24 dev lo")
 
 
 def prepare_directories(ns):

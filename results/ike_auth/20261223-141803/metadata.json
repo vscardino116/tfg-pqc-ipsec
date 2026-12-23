@@ -1,0 +1,19 @@
+{
+  "started": "2026-12-23T14:18:03+01:00",
+  "duration_s": 136,
+  "algorithms": [
+    "ecdsa",
+    "mldsa44",
+    "mldsa65",
+    "mldsa87"
+  ],
+  "rounds": 10,
+  "repetitions": 100,
+  "warmup": 5,
+  "cert_cache": false,
+  "incomplete_captures": 0,
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+  "kernel": "6.6.114.1-microsoft-standard-WSL2",
+  "strongswan": "strongSwan 6.1.0",
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+}
