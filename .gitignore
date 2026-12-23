@@ -3,3 +3,6 @@
 *.pem
 *.der
 certs/
+
+# Python bytecode
+__pycache__/

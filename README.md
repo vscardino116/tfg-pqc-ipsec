@@ -10,13 +10,13 @@ Bachelor's Thesis (TFG) experimental testbed evaluating Post-Quantum Cryptograph
 
 ## 2. Repository Structure
 - `configs/`: `swanctl` initiator and responder configurations (`server_ecdsa.conf`, `client_ecdsa.conf`).
-- `scripts/`: PKI generation (`gen_classic_pki.sh`, `gen_pqc_pki.sh`) and namespace setup (`setup_netns.sh`).
+- `scripts/`: PKI generation (`gen_classic_pki.py`, `gen_pqc_pki.py`) and namespace setup (`setup_netns.py`).
 - `results/`: Experimental reports (`pki_size_report.md`).
 - `certs/`: Local PKI keys and certificates (excluded from Git via `.gitignore`).
 
 ## 3. Quick Start (Classical ECDSA Baseline)
-1. Generate PKI: `./scripts/gen_classic_pki.sh`
-2. Setup network: `sudo ./scripts/setup_netns.sh`
+1. Generate PKI: `./scripts/gen_classic_pki.py`
+2. Setup network: `sudo ./scripts/setup_netns.py`
 3. Deploy certs to `/etc/netns/{server,client}/swanctl/` and launch isolated `charon` daemons via `unshare -m`.
 4. Load and initiate: `sudo ip netns exec client /usr/sbin/swanctl --initiate --child net-net`
 
